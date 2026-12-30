@@ -1,1 +1,20 @@
-LUMIO / GLOBAL LAST TRAIN / ALPHA 0.1\nPrototype source package committed to GitHub on 2026-12-30.\nThis repository contains Unity C# source scripts and setup instructions.\nIt does not contain Unity Editor binaries or a compiled executable.\n
+LUMIO / GLOBAL APOCALYPSE: LAST TRAIN / ALPHA 0.3
+Updated 2026-12-30.
+
+Repository now contains a Unity 2022.3.62f1 project scaffold, gameplay scripts,
+a runtime-generated prototype scene, and a GitHub Actions Android APK build workflow.
+
+Alpha 0.3 gameplay:
+- Character movement and first/third-person camera toggle
+- Resource collection and survival stats
+- Inventory panel, food/water consumption, medkit crafting and use
+- Train driving, fuel, durability, refueling and repair
+
+Android build:
+- Workflow: .github/workflows/android-apk.yml
+- Editor entry point: LumioBuild.BuildAndroid
+- Requires the repository Actions secret UNITY_LICENSE.
+- Build artifact is a test APK; no production signing keystore is configured.
+
+Important: source changes have been pushed, but Unity compilation and device testing
+must still be completed by a successful GitHub Actions build and Android device test.
