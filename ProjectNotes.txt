@@ -1,0 +1,1 @@
+LUMIO / GLOBAL LAST TRAIN / ALPHA 0.1\nPrototype source package committed to GitHub on 2026-12-30.\nThis repository contains Unity C# source scripts and setup instructions.\nIt does not contain Unity Editor binaries or a compiled executable.\n
