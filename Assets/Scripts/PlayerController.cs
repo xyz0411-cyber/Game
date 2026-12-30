@@ -27,6 +27,11 @@ public class PlayerController : MonoBehaviour
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
         }
+        if (Cursor.lockState == CursorLockMode.None && Input.GetMouseButtonDown(0))
+        {
+            Cursor.lockState = CursorLockMode.Locked;
+            Cursor.visible = false;
+        }
         if (Cursor.lockState == CursorLockMode.Locked)
         {
             float mx = Input.GetAxis("Mouse X") * mouseSensitivity;
