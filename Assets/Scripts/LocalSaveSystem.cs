@@ -91,7 +91,8 @@ public class LocalSaveSystem : MonoBehaviour
             { PrototypeHUD.Notify("存檔版本不相容，無法讀取。"); return; }
             var player = GameObject.FindGameObjectWithTag("Player");
             if (player == null) return;
-            var wasDriving = player.transform.parent != null;
+            var train = FindObjectOfType<TrainController>();
+            if (train != null) train.ExitForLoad();
             player.transform.SetParent(null, true);
             var cc = player.GetComponent<CharacterController>();
             if (cc != null) cc.enabled = false;
@@ -103,7 +104,6 @@ public class LocalSaveSystem : MonoBehaviour
                 s.health = data.health; s.hunger = data.hunger; s.thirst = data.thirst; s.stamina = data.stamina;
                 s.scrap = data.scrap; s.water = data.water; s.food = data.food; s.fuel = data.fuelItems; s.medkits = data.medkits;
             }
-            var train = FindObjectOfType<TrainController>();
             if (train != null)
             {
                 train.transform.position = data.trainPosition;
