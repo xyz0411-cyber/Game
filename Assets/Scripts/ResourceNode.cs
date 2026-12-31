@@ -6,6 +6,12 @@ public class ResourceNode : MonoBehaviour
     public int amount = 1;
     private bool collected;
 
+    public void RestoreActive(bool active)
+    {
+        collected = !active;
+        gameObject.SetActive(active);
+    }
+
     private void Update()
     {
         if (collected) return;
