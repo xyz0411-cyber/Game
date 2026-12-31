@@ -34,13 +34,13 @@
 2. 在 Actions 頁面執行 **Build Android APK** workflow。
 3. 成功後在該次 workflow run 的 Artifacts 下載 `LUMIO-Android-APK`。
 
-此流程輸出測試用 APK，尚未使用正式商店簽章。正式上架前仍須設定 Android keystore、隱私權文件並進行裝置測試。
+輸出檔名：`LUMIO-Global-Apocalypse-Last-Train.apk`。此流程輸出測試用 APK，尚未使用正式商店簽章。正式上架前仍須設定 Android keystore、隱私權文件並進行裝置測試。
 
 ## 開發路線
 - [x] Alpha 0.1：基礎場景、移動、視角、資源搜集、生存數值
 - [x] Alpha 0.2：列車駕駛、燃料／速度／耐久、上下車、維修與補給
 - [x] Alpha 0.3：背包、食物／飲水使用、急救包製作與使用
-- [ ] Alpha 0.4：本機存檔與讀檔、災害事件與探索任務
+- [x] Alpha 0.4（第一階段）：版本化本機 JSON 存檔／讀檔、每 60 秒自動存檔、暫停／退出時存檔、F5 手動存檔、F9 讀檔；保存玩家生存數值、背包、列車狀態與資源點狀態。災害事件與探索任務仍待後續實作。
 - [ ] Alpha 0.5：多人伺服器原型與雲端同步測試
 
 ## 重要說明
