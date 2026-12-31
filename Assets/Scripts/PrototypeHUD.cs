@@ -16,7 +16,7 @@ public class PrototypeHUD : MonoBehaviour
         GUI.Label(new Rect(28,114,360,22),$"急救包 {s.medkits}",bodyStyle);
         if(train!=null)GUI.Label(new Rect(28,144,360,22),$"列車速度 {train.Speed:0.0} m/s   燃料 {train.Fuel:0}   耐久 {train.Durability:0}%",bodyStyle);
         GUI.Label(new Rect(28,178,365,68),"WASD 移動 | Shift 奔跑 | Space 跳躍 | V 切換視角\nE 搜集 | F 上下車 | I 背包 | 1 吃食物 | 2 喝水\nC 製作急救包（3 金屬）| H 使用急救包",smallStyle);
-        GUI.Label(new Rect(Screen.width-245,18,230,24),"ALPHA 0.3  |  OFFLINE",bodyStyle);
+        GUI.Label(new Rect(Screen.width-245,18,230,24),"ALPHA 0.4  |  OFFLINE",bodyStyle);
         if(inventoryOpen){GUI.color=new Color(0.02f,0.04f,0.06f,0.94f);GUI.Box(new Rect(Screen.width/2-190,Screen.height/2-145,380,290),GUIContent.none);GUI.color=Color.white;
             GUI.Label(new Rect(Screen.width/2-165,Screen.height/2-125,330,30),"生存背包 / INVENTORY",titleStyle);
             GUI.Label(new Rect(Screen.width/2-165,Screen.height/2-82,330,125),$"金屬廢料：{s.scrap}\n乾淨飲水：{s.water}\n罐頭食物：{s.food}\n燃料罐：{s.fuel}\n急救包：{s.medkits}",bodyStyle);
