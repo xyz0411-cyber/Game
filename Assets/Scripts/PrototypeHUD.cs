@@ -4,7 +4,7 @@ public class PrototypeHUD : MonoBehaviour
     private static string message=""; private static float messageUntil;
     private GUIStyle titleStyle,bodyStyle,smallStyle; private bool inventoryOpen;
     public static void Notify(string text){message=text;messageUntil=Time.time+2.5f;}
-    private void Update(){if(Input.GetKeyDown(KeyCode.I)) inventoryOpen=!inventoryOpen;}
+    private void Update(){if(Input.GetKeyDown(KeyCode.I) || MobileControls.Pressed("inventory")) inventoryOpen=!inventoryOpen;}
     private void OnGUI()
     {
         if(titleStyle==null){titleStyle=new GUIStyle(GUI.skin.label){fontSize=20,fontStyle=FontStyle.Bold};bodyStyle=new GUIStyle(GUI.skin.label){fontSize=15};smallStyle=new GUIStyle(GUI.skin.label){fontSize=12};titleStyle.normal.textColor=Color.white;bodyStyle.normal.textColor=Color.white;smallStyle.normal.textColor=Color.white;}
