@@ -5,12 +5,13 @@ using UnityEngine;
 [Serializable]
 public class LumioSaveData
 {
-    public int saveVersion = 1;
+    public int saveVersion = 2;
     public string savedAtUtc;
     public Vector3 playerPosition;
     public Quaternion playerRotation;
     public float health, hunger, thirst, stamina;
     public int scrap, water, food, fuelItems, medkits;
+    public bool hasTrain;
     public Vector3 trainPosition;
     public Quaternion trainRotation;
     public float trainFuel, trainDurability;
@@ -26,7 +27,7 @@ public class SavedResource
 
 public class LocalSaveSystem : MonoBehaviour
 {
-    private const int CurrentSaveVersion = 1;
+    private const int CurrentSaveVersion = 2;
     private const float AutosaveInterval = 60f;
     private float autosaveTimer;
     public string SavePath => Path.Combine(Application.persistentDataPath, "lumio-save.json");
@@ -57,6 +58,7 @@ public class LocalSaveSystem : MonoBehaviour
         var train = FindObjectOfType<TrainController>();
         if (train != null)
         {
+            data.hasTrain = true;
             data.trainPosition = train.transform.position;
             data.trainRotation = train.transform.rotation;
             data.trainFuel = train.fuel;
@@ -104,7 +106,7 @@ public class LocalSaveSystem : MonoBehaviour
                 s.health = data.health; s.hunger = data.hunger; s.thirst = data.thirst; s.stamina = data.stamina;
                 s.scrap = data.scrap; s.water = data.water; s.food = data.food; s.fuel = data.fuelItems; s.medkits = data.medkits;
             }
-            if (train != null)
+            if (train != null && data.hasTrain)
             {
                 train.transform.position = data.trainPosition;
                 train.transform.rotation = data.trainRotation;
@@ -117,7 +119,7 @@ public class LocalSaveSystem : MonoBehaviour
                 foreach (var node in nodes)
                     foreach (var saved in data.resources)
                         if (saved != null && saved.objectName == node.gameObject.name)
-                        { node.gameObject.SetActive(saved.active); break; }
+                        { node.RestoreActive(saved.active); break; }
             }
             if (cc != null) cc.enabled = true;
             var movement = player.GetComponent<PlayerController>();
