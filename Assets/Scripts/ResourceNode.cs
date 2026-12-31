@@ -18,7 +18,7 @@ public class ResourceNode : MonoBehaviour
         transform.Rotate(0, 28f * Time.deltaTime, 0);
         var player = GameObject.FindGameObjectWithTag("Player");
         if (player != null && Vector3.Distance(player.transform.position, transform.position) < 2.4f &&
-            Input.GetKeyDown(KeyCode.E))
+            (Input.GetKeyDown(KeyCode.E) || MobileControls.Pressed("interact")))
         {
             var survival = player.GetComponent<PlayerSurvival>();
             if (survival != null)
