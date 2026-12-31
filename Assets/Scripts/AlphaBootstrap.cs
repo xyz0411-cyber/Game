@@ -113,6 +113,7 @@ public class AlphaBootstrap : MonoBehaviour
         controller.height = 1.8f;
         controller.radius = 0.35f;
         player.AddComponent<PlayerSurvival>();
+        player.AddComponent<MobileControls>();
         var movement = player.AddComponent<PlayerController>();
         var cameraGo = new GameObject("PlayerCamera");
         cameraGo.tag = "MainCamera";
