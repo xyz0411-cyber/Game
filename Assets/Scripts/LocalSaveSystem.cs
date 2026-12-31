@@ -36,8 +36,8 @@ public class LocalSaveSystem : MonoBehaviour
     {
         autosaveTimer += Time.unscaledDeltaTime;
         if (autosaveTimer >= AutosaveInterval) { autosaveTimer = 0f; SaveGame(false); }
-        if (Input.GetKeyDown(KeyCode.F5)) SaveGame(true);
-        if (Input.GetKeyDown(KeyCode.F9)) LoadGame();
+        if (Input.GetKeyDown(KeyCode.F5) || MobileControls.Pressed("save")) SaveGame(true);
+        if (Input.GetKeyDown(KeyCode.F9) || MobileControls.Pressed("load")) LoadGame();
     }
 
     public void SaveGame(bool notify = true)
