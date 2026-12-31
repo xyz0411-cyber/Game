@@ -108,6 +108,20 @@ public class TrainController : MonoBehaviour
         PrototypeHUD.Notify("已離開駕駛室。");
     }
 
+    public void ExitForLoad()
+    {
+        if (!driving) return;
+        driving = false;
+        if (player != null)
+        {
+            player.transform.SetParent(null, true);
+            if (characterController != null) characterController.enabled = true;
+            if (playerController != null) playerController.enabled = true;
+        }
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+    }
+
     private void Refuel()
     {
         if (survival == null || survival.fuel <= 0)
