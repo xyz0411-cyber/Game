@@ -8,12 +8,12 @@ public class MobileControls : MonoBehaviour
     public static bool Active => Application.isMobilePlatform && Instance != null;
     public Vector2 Move { get; private set; }
     public Vector2 LookDelta { get; private set; }
-    private readonly HashSet<string> pressed = new HashSet<string>();
+    private readonly Dictionary<string, int> pressed = new Dictionary<string, int>();
     private readonly HashSet<string> held = new HashSet<string>();
     private GUIStyle buttonStyle;
     private GUIStyle hintStyle;
 
-    public static bool Pressed(string action) => Active && Instance.pressed.Contains(action);
+    public static bool Pressed(string action)\n    {\n        if (!Active || !Instance.pressed.TryGetValue(action, out int frame) || Time.frameCount - frame > 2) return false;\n        Instance.pressed.Remove(action);\n        return true;\n    }
     public static bool Held(string action) => Active && Instance.held.Contains(action);
 
     private void Awake()
@@ -40,7 +40,7 @@ public class MobileControls : MonoBehaviour
             Touch t = Input.GetTouch(i);
             Vector2 gui = new Vector2(t.position.x, Screen.height - t.position.y);
             string action = ActionAt(gui);
-            if (t.phase == TouchPhase.Began && action != null) pressed.Add(action);
+            if (t.phase == TouchPhase.Began && action != null) pressed[action] = Time.frameCount;
             if (action != null)
             {
                 if (t.phase != TouchPhase.Ended && t.phase != TouchPhase.Canceled) held.Add(action);
@@ -51,7 +51,7 @@ public class MobileControls : MonoBehaviour
             if (gui.x < Screen.width * 0.42f && gui.y > Screen.height * 0.48f)
             {
                 Vector2 center = new Vector2(Screen.width * 0.19f, Screen.height * 0.79f);
-                Vector2 offset = (gui - center) / (Screen.width * 0.12f);
+                Vector2 offset = new Vector2(gui.x - center.x, center.y - gui.y) / (Screen.width * 0.12f);
                 Move = Vector2.ClampMagnitude(offset, 1f);
                 moveFound = true;
             }
