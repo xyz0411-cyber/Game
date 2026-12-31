@@ -8,10 +8,10 @@ public class PlayerSurvival : MonoBehaviour
     {
         tick+=Time.deltaTime;
         if(tick>=8f){tick=0f; hunger=Mathf.Max(0,hunger-0.7f); thirst=Mathf.Max(0,thirst-1.1f); if(hunger<=0||thirst<=0) health=Mathf.Max(0,health-1f);}
-        if(Input.GetKeyDown(KeyCode.Alpha1)) EatFood();
-        if(Input.GetKeyDown(KeyCode.Alpha2)) DrinkWater();
-        if(Input.GetKeyDown(KeyCode.C)) CraftMedkit();
-        if(Input.GetKeyDown(KeyCode.H)) UseMedkit();
+        if(Input.GetKeyDown(KeyCode.Alpha1) || MobileControls.Pressed("food")) EatFood();
+        if(Input.GetKeyDown(KeyCode.Alpha2) || MobileControls.Pressed("water")) DrinkWater();
+        if(Input.GetKeyDown(KeyCode.C) || MobileControls.Pressed("craft")) CraftMedkit();
+        if(Input.GetKeyDown(KeyCode.H) || MobileControls.Pressed("heal")) UseMedkit();
     }
     public void AddResource(string type,int amount)
     {
