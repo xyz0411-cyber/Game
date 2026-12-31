@@ -21,7 +21,7 @@ public static class LumioBuild
         PlayerSettings.SetScriptingBackend(BuildTargetGroup.Android, ScriptingImplementation.IL2CPP);
         PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
 
-        const string output = "build/Android/LUMIO-Global-Last-Train.apk";
+        const string output = "build/Android/LUMIO-Global-Apocalypse-Last-Train.apk";
         Directory.CreateDirectory("build/Android");
         var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
         {
