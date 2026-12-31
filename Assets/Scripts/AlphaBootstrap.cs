@@ -21,6 +21,7 @@ public class AlphaBootstrap : MonoBehaviour
         CreateResources();
         CreatePlayer();
         CreateHUD();
+        gameObject.AddComponent<LocalSaveSystem>();
     }
 
     private void CreateLighting()
